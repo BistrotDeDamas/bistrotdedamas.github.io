@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#f8f8f4">
+<title>Bistrot de Damas — Menu</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{color-scheme:only light;--bg:#f8f8f4;--ink:#1d1d1d;--mute:#8f8f8f;--gold:#8a6a2c;--sage:#dbe6d2}
+html,:root[data-theme],:root[data-theme=dark]{background:#f8f8f4;color-scheme:only light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lato,system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:620px;margin:0 auto;padding:0 18px 48px}
+header{text-align:center;padding:26px 0 6px}
+.kick{font:500 12px/1 Lato,sans-serif;letter-spacing:5px;color:var(--gold)}
+header img{display:block;width:100%;max-width:440px;margin:14px auto 0}
+.title{font-family:'Great Vibes',cursive;color:var(--gold);font-size:52px;line-height:1;margin:6px 0 0}
+.tabs{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;justify-content:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--sage)}
+.tabs button{font:15px Lato,sans-serif;min-height:44px;padding:0 22px;border-radius:22px;border:1px solid var(--gold);background:transparent;color:var(--gold);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--gold);color:#fff}
+.tabs button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.tabs .ar{font-family:Tajawal,sans-serif}
+.jump{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
+.jump a{flex:none;font-size:13px;color:var(--gold);text-decoration:none;border:1px solid var(--sage);border-radius:16px;padding:6px 12px;white-space:nowrap}
+</style>
+<div class="wrap">
+<header>
+  <div class="kick">PARIS · DAMAS</div>
+  <img src="cover.webp" alt="Watercolour drawing of the Bistrot de Damas shopfront" width="588" height="563">
+  <div class="title">Menu</div>
+</header>
+</div>
+<nav class="tabs" aria-label="Language">
+  <button id="b-en" aria-pressed="true">English</button>
+  <button id="b-ar" class="ar" aria-pressed="false">العربية</button>
+</nav>
+<style>
+section{text-align:center;padding:30px 0 6px;border-bottom:1px solid var(--sage);scroll-margin-top:70px}
+section:last-child{border-bottom:0}
+h2{font-family:'Great Vibes',cursive;font-weight:400;color:var(--gold);font-size:40px;line-height:1.15;margin:0 0 16px}
+.it{margin:0 0 18px}
+.n{font-family:'Didact Gothic',sans-serif;font-size:17px}
+.d{font:italic 300 14.5px/1.5 Lato,sans-serif;color:var(--mute);max-width:46ch;margin:2px auto 0}
+.l{font-size:16px;line-height:2}
+.note{font:italic 300 14px/2 Lato,sans-serif;color:var(--gold)}
+[dir=rtl] h2{font-family:Tajawal,sans-serif;font-weight:300;font-size:32px}
+[dir=rtl] .n,[dir=rtl] .l{font-family:Tajawal,sans-serif;font-weight:400;font-size:17px}
+[dir=rtl] .d,[dir=rtl] .note{font-family:Tajawal,sans-serif;font-style:normal;font-weight:300;font-size:14.5px}
+footer{text-align:center;font-family:'Great Vibes',cursive;color:var(--gold);font-size:34px;padding:26px 0 10px}
+</style>
+<main class="wrap" id="menu" aria-live="polite"></main>
+<footer class="wrap">Bon appétit</footer>
+<script>
+{
+const MENU = {
+ en: [
+  ["pastries","Pastries &amp; French Toast",[
+    ["Plain Croissant","Butter croissant"],["Pain au Chocolat","Chocolate croissant"],
+    ["French Toast","Brioche French toast, cinnamon, honey, fresh fruit"]]],
+  ["tartines","Tartines",[
+    ["Tartine Chèvre &amp; Mishmisheya","Goat cheese, Damascus apricot preserve, toasted walnuts, fresh thyme, mountain honey"],
+    ["Tartine Œufs Brouillés aux Champignons à la Crème","Scrambled eggs, mushrooms sautéed in butter &amp; cream, French thyme"],
+    ["Tartine Halloumi &amp; Dibs Rumman","Grilled halloumi, pomegranate molasses, fresh mint, toasted walnuts"],
+    ["Tartine Saumon Fumé","Smoked salmon, Philadelphia cream cheese, capers, fresh dill, lemon zest"]]],
+  ["croques","Croques &amp; Toasts",[
+    ["Croque Monsieur","Smoked turkey, Emmental cheese, béchamel sauce, toasted bread"],
+    ["Croque Madame","Smoked turkey, Emmental cheese, béchamel, fried egg, toasted bread"],
+    ["Croque Damascène","Damascene basterma, kashkaval cheese, garlic-cumin béchamel, toasted bread"],
+    ["Toast Bresaola","Bresaola, rocket, shaved parmesan, olive oil, toasted bread"]]],
+  ["four","Du Four",[
+    ["Camembert au Four","Baked camembert two ways: honey, garlic &amp; fresh thyme, or walnuts &amp; blueberry jam. Served with toasted baguette for dipping"],
+    ["Fondue au Fromage","Alcohol-free melted cheese fondue, served with toasted bread on the side"],
+    ["Fondue au Fromage &amp; Steak","Our alcohol-free cheese fondue with seared steak, served with toasted baguette"],
+    ["La Truffe Noire","Olive oil &amp; black truffle paste base, pecorino-parmesan blend, sautéed mushrooms, caramelised onions, white truffle oil after baking, served with black truffle cream"],
+    ["Les Quatre Saisons","Tomato sauce, mozzarella, four toppings (mushroom, artichoke, olives, roasted pepper) + choice of cold cuts (pepperoni, salami, turkey)"],
+    ["Pepperoni","Tomato sauce, mozzarella, pepperoni"],
+    ["Quatre Fromages","Tomato sauce, mozzarella, Roquefort, parmesan, Emmental"]]],
+  ["main","Plat Principal",[
+    ["Steak, Sauce au Choix","Grilled steak with your choice of sauce: au poivre, entrecôte or champignons. Served with mashed potatoes &amp; sautéed vegetables"]]],
+  ["soups","Soupes",[
+    ["Roasted Sweet Potato &amp; Chestnut Soup","Oven-roasted sweet potato, roasted chestnut, honey butter, cinnamon, fresh thyme"],
+    ["French Onion Soup with Croutons","Caramelised onions, rich beef broth, toasted baguette croutons, melted Emmental cheese, French thyme"]]],
+  ["salads","Salades &amp; Mezze",[
+    ["Chèvre Chaud à la Damascène","Grilled goat cheese, dried apricot, walnuts, lettuce &amp; arugula, honey"],
+    ["Salade d'Endives, Roquefort &amp; Noix Caramélisées","Belgian endive, Roquefort cheese, candied walnuts, sauce au Roquefort"],
+    ["Salade Feta, Avocat &amp; Noix de Pécan Caramélisées","Mixed lettuce &amp; frisée, avocado, feta cheese, candied pecans, strawberry balsamic vinaigrette"],
+    ["Coleslaw Crémeux (Al-Yatir)","Shredded cabbage, carrot, mishallaleh cheese (Syrian shredded cheese), light mayonnaise"],
+    ["Planche Fromages &amp; Charcuterie","Cheddar, Emmental, Roquefort, brie, two flavoured cheeses, pepperoni, salami, smoked turkey, crackers, walnuts, dried apricots &amp; dried berries"]]],
+  ["desserts","Desserts",[
+    ["Fruit Tartlet","Small fruit tart with vanilla cream &amp; fresh fruit"],
+    ["Crème Brûlée","Vanilla custard under a crackling caramelised crust"]]],
+  ["hot","Hot Drinks","L",["Espresso","Americano","Cortado","Flat White","Cappuccino","Latte","~Coffees served with a butter sablé",
+    "Café Chami – Cardamom coffee","Thé à la Menthe – Fresh mint tea","Chocolat Chaud – Hot chocolate","Nescafé","Nescafé au Lait – Nescafé with milk"]],
+  ["cold","Cold Drinks","L",["Limonade à la Rose – Rose lemonade","Sirop de Pêche – Chilled peach","Iced Latte",
+    "Diabolo Menthe – Mint &amp; sparkling lemonade","Mocktail – Alcohol-free cocktail","Cola","Mineral Water"]],
+  ["narguile","Narguilé","L",["Narguilé","Extra Head"]]
+ ],
+ ar: [
+  ["pastries","معجنات و فرينش توست","L",["كرواسان بالزبدة","كرواسان شوكولا","فرينش توست — بريوش، قرفة، عسل، فواكه طازجة"]],
+  ["tartines","تارتين",[
+    ["تارتين جبنة ماعز ومشمشية دمشقية","جبنة ماعز، مشمشية دمشقية، جوز محمّص، زعتر أخضر، عسل جبلي"],
+    ["تارتين بيض سكرامبلد وفطر بالكريمة","بيض سكرامبلد، فطر مشوّح بالزبدة والكريمة، زعتر فرنسي"],
+    ["تارتين حلوم ودبس رمان","حلوم مشوي، دبس رمان، نعناع طازج، جوز محمّص"],
+    ["تارتين سلمون مدخّن","سلمون مدخّن، جبنة فيلادلفيا، قبّار، شبت طازج، بشر ليمون"]]],
+  ["croques","كروك و توست",[
+    ["كروك مسيو","حبش مدخّن، جبنة إيمنتال، صوص بشاميل، خبز محمّص"],
+    ["كروك مدام","حبش مدخّن، جبنة إيمنتال، بشاميل، بيضة مقلية، خبز محمّص"],
+    ["كروك دمشقي","بسطرمة دمشقية، جبنة قشقوان، بشاميل بلمسة ثوم وكمون، خبز محمّص"],
+    ["توست بريزاولا","بريزاولا، جرجير، بارميزان، زيت زيتون، خبز محمّص"]]],
+  ["four","من الفرن",[
+    ["جبنة كاممبير مشوية نوعين","عسل، ثوم وزعتر فرنسي أو جوز ومربى توت أزرق. تقدّم مع باغيت محمّص للتغميس"],
+    ["فوندو الجبنة الذائبة","فوندو جبنة ذائبة بدون كحول، تقدّم مع خبز محمّص على الجانب"],
+    ["فوندو الجبنة مع ستيك","فوندو الجبنة الذائبة بدون كحول مع ستيك مشوي، يقدّم مع باغيت محمّص"],
+    ["بيتزا الترافل الأسود","معجون ترافل أسود وزيت زيتون، جبنة بيكورينو وبارميزان، فطر سوتيه، بصل مكرمل، زيت ترافل أبيض بعد الفرن مع كريمة ترافل أسود"],
+    ["بيتزا الفصول الأربعة","صلصة بندورة، موتزاريلا، أربعة أقسام (فطر، خرشوف، زيتون، فليفلة مشوية)، لحمة باردة حسب الاختيار (بيبروني، سلامي، حبش)"],
+    ["بيتزا بيبروني","صلصة بندورة، موتزاريلا، بيبروني"],
+    ["بيتزا أربعة أجبان","صلصة بندورة، موتزاريلا، روكفور، بارميزان، إيمنتال"]]],
+  ["main","طبق رئيسي",[
+    ["ستيك مع صوص على اختيارك","ستيك مشوي مع صوص بوافر (الفلفل) أو صوص أنتركوت أو صوص مشروم. يقدّم مع بطاطا بوريه وخضار سوتيه"]]],
+  ["soups","شوربات",[
+    ["شوربة البطاطا الحلوة مع الكستناء","بطاطا حلوة، كستناء مشوية، زبدة بالعسل، قرفة، زعتر فرنسي"],
+    ["شوربة البصل الفرنسية","بصل مكرمل، مرق لحم، خبز باغيت محمّص، جبنة إيمنتال، زعتر فرنسي"]]],
+  ["salads","سلطات و مقبلات",[
+    ["جبنة ماعز مشوية على الطريقة الشامية","جبنة ماعز مشوية، مشمش مجفف، جوز، خس، جرجير، عسل"],
+    ["سلطة هندباء و روكفور و جوز مكرمل","هندباء بلجيكية، جبنة روكفور، جوز مكرمل، صلصة روكفور"],
+    ["سلطة فيتا و بيكان مكرمل و أفوكا","ميكس ليتس وفريزيه، أفوكا، جبنة فيتا، جوز بيكان مكرمل، صوص بلسميك بالفريز"],
+    ["سلطة كول سلو مع جبنة مشللة اليتير","ملفوف مبروش، جزر، جبنة مشللة، مايونيز خفيف"],
+    ["لوح أجبان وشاركوتوري","تشيدر، إيمنتال، روكفور، بري، نوعين جبنة منكّهة، بيبروني، سلامي، حبش مدخّن، كراكر، جوز، مشمش مجفف وبيري مجفف"]]],
+  ["desserts","حلويات","L",["كريم بروليه","تارت فواكه صغيرة"]],
+  ["hot","مشروبات ساخنة","L",["إسبريسو","أمريكانو","كورتادو","فلات وايت","كابتشينو","لاتيه","~القهوة تقدّم مع سابليه بالزبدة",
+    "قهوة عربية بالهيل","شاي بالنعناع الطازج","شوكولا فرنسية ساخنة","نسكافيه","نسكافيه بالحليب"]],
+  ["cold","مشروبات باردة","L",["ليموناضة بالورد الدمشقي","شراب الدراق البارد","آيس لاتيه","بولو نعناع","موكتيل (كوكتيل بدون كحول)","كولا","مياه معدنية"]],
+  ["narguile","أركيلة","L",["أركيلة","تبديل راس"]]
+ ]
+};
+const box = document.getElementById('menu');
+function render(lang){
+  const secs = MENU[lang];
+  const jump = '<div class="jump">' + secs.map(s => `<a href="#${s[0]}">${s[1]}</a>`).join('') + '</div>';
+  const body = secs.map(s => {
+    const [id, title, a, b] = s;
+    const inner = a === 'L'
+      ? b.map(x => x.startsWith('~') ? `<div class="note">${x.slice(1)}</div>` : `<div class="l">${x}</div>`).join('')
+      : a.map(([n, d]) => `<div class="it"><div class="n">${n}</div><div class="d">${d}</div></div>`).join('');
+    return `<section id="${id}"><h2>${title}</h2>${inner}</section>`;
+  }).join('');
+  box.innerHTML = jump + body;
+  box.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  box.lang = lang;
+  document.getElementById('b-en').setAttribute('aria-pressed', lang === 'en');
+  document.getElementById('b-ar').setAttribute('aria-pressed', lang === 'ar');
+  try { localStorage.setItem('bdd-lang', lang); } catch (e) {}
+}
+let start = 'en';
+try { start = localStorage.getItem('bdd-lang') || ((navigator.language || '').startsWith('ar') ? 'ar' : 'en'); } catch (e) {}
+render(start);
+document.getElementById('b-en').addEventListener('click', () => render('en'));
+document.getElementById('b-ar').addEventListener('click', () => render('ar'));
+}
+</script>
+</body>
+</html>
