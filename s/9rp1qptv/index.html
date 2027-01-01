@@ -55,7 +55,9 @@ h2{font-family:'Great Vibes',cursive;font-weight:400;color:var(--gold);font-size
 [dir=rtl] h2{font-family:Tajawal,sans-serif;font-weight:300;font-size:32px}
 [dir=rtl] .n,[dir=rtl] .l{font-family:Tajawal,sans-serif;font-weight:400;font-size:17px}
 [dir=rtl] .d,[dir=rtl] .note{font-family:Tajawal,sans-serif;font-style:normal;font-weight:300;font-size:14.5px}
-section .p{font-family:Lato,sans-serif;font-weight:400;font-size:.92em;color:var(--gold);margin-inline-start:10px;white-space:nowrap}
+section .p{font-family:Lato,sans-serif;font-weight:400;font-size:12.5px;letter-spacing:.3px;color:var(--gold);margin-inline-start:10px;white-space:nowrap;vertical-align:1px}
+section .cu{font-size:10px;margin-inline-start:3px;opacity:.85}
+[dir=rtl] section .cu{font-family:Tajawal,sans-serif}
 [dir=rtl] section .p{font-family:Lato,sans-serif}
 .cur{text-align:center;font:italic 300 13px/1.4 Lato,sans-serif;color:var(--mute);padding:10px 0 0}
 [dir=rtl] .cur{font-family:Tajawal,sans-serif;font-style:normal}
@@ -147,9 +149,11 @@ const MENU = {
  ]
 };
 const PRICES = {"Steak, Sauce au Choix": 3450, "ستيك مع صوص على اختيارك": 3450, "Plain Croissant": 450, "Pain au Chocolat": 550, "French Toast": 700, "Tartine Chèvre &amp; Mishmisheya": 520, "Tartine Œufs Brouillés aux Champignons à la Crème": 670, "Tartine Halloumi &amp; Dibs Rumman": 450, "Tartine Saumon Fumé": 900, "Croque Monsieur": 600, "Croque Madame": 650, "Croque Damascène": 650, "Toast Bresaola": 850, "Camembert au Four": 3250, "Fondue au Fromage": 3500, "Fondue au Fromage &amp; Steak": 5500, "La Truffe Noire": 1950, "Les Quatre Saisons": 1500, "Pepperoni": 1650, "Quatre Fromages": 1750, "Roasted Sweet Potato &amp; Chestnut Soup": 950, "French Onion Soup with Croutons": 800, "Chèvre Chaud à la Damascène": 1100, "Salade d'Endives, Roquefort &amp; Noix Caramélisées": 1250, "Salade Feta, Avocat &amp; Noix de Pécan Caramélisées": 1450, "Coleslaw Crémeux (Al-Yatir)": 900, "Planche Fromages &amp; Charcuterie": 5000, "Fruit Tartlet": 520, "Crème Brûlée": 570, "Espresso": 400, "Americano": 450, "Cortado": 550, "Flat White": 600, "Cappuccino": 550, "Latte": 600, "Café Chami – Cardamom coffee": 350, "Thé à la Menthe – Fresh mint tea": 300, "Chocolat Chaud – Hot chocolate": 470, "Nescafé": 450, "Nescafé au Lait – Nescafé with milk": 500, "Limonade à la Rose – Rose lemonade": 600, "Sirop de Pêche – Chilled peach": 600, "Iced Latte": 650, "Diabolo Menthe – Mint &amp; sparkling lemonade": 600, "Mocktail – Alcohol-free cocktail": 650, "Cola": 400, "Mineral Water": 150, "Narguilé": 500, "Extra Head": 350, "كرواسان بالزبدة": 450, "كرواسان شوكولا": 550, "فرينش توست — بريوش، قرفة، عسل، فواكه طازجة": 700, "تارتين جبنة ماعز ومشمشية دمشقية": 520, "تارتين بيض سكرامبلد وفطر بالكريمة": 670, "تارتين حلوم ودبس رمان": 450, "تارتين سلمون مدخّن": 900, "كروك مسيو": 600, "كروك مدام": 650, "كروك دمشقي": 650, "توست بريزاولا": 850, "جبنة كاممبير مشوية نوعين": 3250, "فوندو الجبنة الذائبة": 3500, "فوندو الجبنة مع ستيك": 5500, "بيتزا الترافل الأسود": 1950, "بيتزا الفصول الأربعة": 1500, "بيتزا بيبروني": 1650, "بيتزا أربعة أجبان": 1750, "شوربة البطاطا الحلوة مع الكستناء": 950, "شوربة البصل الفرنسية": 800, "جبنة ماعز مشوية على الطريقة الشامية": 1100, "سلطة هندباء و روكفور و جوز مكرمل": 1250, "سلطة فيتا و بيكان مكرمل و أفوكا": 1450, "سلطة كول سلو مع جبنة مشللة اليتير": 900, "لوح أجبان وشاركوتوري": 5000, "كريم بروليه": 570, "تارت فواكه صغيرة": 520, "إسبريسو": 400, "أمريكانو": 450, "كورتادو": 550, "فلات وايت": 600, "كابتشينو": 550, "لاتيه": 600, "قهوة عربية بالهيل": 350, "شاي بالنعناع الطازج": 300, "شوكولا فرنسية ساخنة": 470, "نسكافيه": 450, "نسكافيه بالحليب": 500, "ليموناضة بالورد الدمشقي": 600, "شراب الدراق البارد": 600, "آيس لاتيه": 650, "بولو نعناع": 600, "موكتيل (كوكتيل بدون كحول)": 650, "كولا": 400, "مياه معدنية": 150, "أركيلة": 500, "تبديل راس": 350};
-const pr = n => PRICES[n] ? `<span class="p">${PRICES[n].toLocaleString('en-US')}</span>` : '';
+let LANG = 'en';
+const pr = n => PRICES[n] ? `<span class="p">${PRICES[n].toLocaleString('en-US')}<span class="cu">${LANG === 'ar' ? 'ل.س' : 'SP'}</span></span>` : '';
 const box = document.getElementById('menu');
 function render(lang){
+  LANG = lang;
   const secs = MENU[lang];
   const cur = `<div class="cur">${lang === 'ar' ? 'الأسعار بالليرة السورية الجديدة' : 'Prices in new Syrian pounds (SYP)'}</div>`;
   const jump = '<div class="jump">' + secs.map(s => `<a href="#${s[0]}">${s[1]}</a>`).join('') + '</div>';
